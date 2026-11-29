@@ -8,7 +8,9 @@ import react from "@astrojs/react";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://example.com",
+  site: "https://ax-sh.github.io",
+  base: "/blog", // omit if the repo is YOUR_USERNAME.github.io or you use a custom domain
+  // base: '/YOUR_REPO', // omit if the repo is YOUR_USERNAME.github.io or you use a custom domain
   integrations: [mdx(), sitemap(), react()],
   fonts: [
     {
