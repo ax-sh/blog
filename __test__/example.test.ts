@@ -12,5 +12,6 @@ test("Card with slots", async () => {
   });
 
   expect(result).toContain("This is a card");
+  expect(result).toContain("Mon, 15 Jan 2024 12:00:00 GMT");
   expect(result).toContain("Card content");
 });
