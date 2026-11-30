@@ -1,0 +1,17 @@
+---
+import { getCollection, render } from "astro:content";
+
+const posts = await Promise.all(
+  (await getCollection("blog")).map(async (post) => ({
+    ...post,
+    ...(await render(post)),
+  })),
+);
+---
+
+{posts.map(({ id, data, Content }) => (
+  <article id={id}>
+    <h1>{data.title}</h1>
+    <!--<Content />-->
+  </article>
+))}
