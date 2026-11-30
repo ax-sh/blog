@@ -9,15 +9,14 @@ export interface HeroSectionProps {}
 export function HeroSection(props: HeroSectionProps) {
   return (
     <section>
-      hero
-      <h1>🧑‍🚀 Hello, Astronaut!</h1>
+      <h1>🧑‍🚀 Hey There!</h1>
       <p>
-        Welcome to the official <a href="https://astro.build/">Astro</a> blog
-        starter template. This template serves as a lightweight,
-        minimally-styled starting point for anyone looking to build a personal
-        website, blog, or portfolio with Astro.
+        {/*Welcome to the official <a href="https://astro.build/">Astro</a> blog*/}
+        {/*starter template. This template serves as a lightweight,*/}
+        {/*minimally-styled starting point for anyone looking to build a personal*/}
+        {/*website, blog, or portfolio with Astro.*/}
       </p>
-      <p>Here are a few ideas on how to get started with the template:</p>
+      <p>Here are a few ideas on how to get started:</p>
       {/*<ul>*/}
       {/*  <li>*/}
       {/*    Check out the included blog posts in <code>src/content/blog/</code>*/}
