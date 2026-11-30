@@ -6,12 +6,21 @@ import { defineConfig, fontProviders } from "astro/config";
 
 import react from "@astrojs/react";
 
+import tailwindcss from "@tailwindcss/vite";
+
 // https://astro.build/config
 export default defineConfig({
   site: "https://ax-sh.github.io",
-  base: "/blog", // omit if the repo is YOUR_USERNAME.github.io or you use a custom domain
+
+  // omit if the repo is YOUR_USERNAME.github.io or you use a custom domain
+  base: "/blog",
+
   // base: '/YOUR_REPO', // omit if the repo is YOUR_USERNAME.github.io or you use a custom domain
   integrations: [mdx(), sitemap(), react()],
+
+  // vite(config){
+  //   return {}
+  // }
   fonts: [
     {
       provider: fontProviders.local(),
@@ -36,7 +45,8 @@ export default defineConfig({
       },
     },
   ],
-  // vite(config){
-  //   return {}
-  // }
+
+  vite: {
+    plugins: [tailwindcss()]
+  }
 });
