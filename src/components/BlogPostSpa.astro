@@ -1,0 +1,19 @@
+---
+import { getCollection, render } from "astro:content";
+
+const posts = await Promise.all(
+  (await getCollection("blog")).map(async (post) => ({
+    ...post,
+    ...(await render(post)),
+  })),
+);
+---
+
+{posts.map(({ id, data, Content }) => (
+  <article id={id}>
+    <a href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/blog/${id}/`}>
+      <h1>{data.title}</h1>
+    </a>
+    <!--<Content />-->
+  </article>
+))}

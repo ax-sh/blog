@@ -1,19 +1,47 @@
 ---
 import { getCollection, render } from "astro:content";
-
 const posts = await Promise.all(
   (await getCollection("blog")).map(async (post) => ({
     ...post,
     ...(await render(post)),
   })),
 );
+import BlogPostSpa from "../components/BlogPostSpa.astro";
 ---
 
+<nav id="post-list">
+  {posts.map(({ id, data }) => (
+    <p>
+      <a href={`#/blog/${id}/`}>{data.title}</a>
+    </p>
+  ))}
+</nav>
+
 {posts.map(({ id, data, Content }) => (
-  <article id={id}>
-    <a href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/blog/${id}/`}>
-      <h1>{data.title}</h1>
-    </a>
-    <!--<Content />-->
+  <article data-route={`#/blog/${id}/`} hidden>
+    <a href="#/">← All posts</a>
+    <h1>{data.title}</h1>
+    <Content />
   </article>
 ))}
+
+<!--<BlogPostSpa />-->
+
+<script>
+  const show = () => {
+    const hash = decodeURIComponent(location.hash);
+    const heading = document.getElementById(hash.slice(1)); // jump to link inside a post
+    const posts = [
+      ...document.querySelectorAll<HTMLElement>("article[data-route]"),
+    ];
+    const open = posts.find(
+      (post) => post.dataset.route === hash || post.contains(heading),
+    );
+    posts.forEach((post) => (post.hidden = post !== open));
+    document.getElementById("post-list")!.hidden = !!open;
+    if (heading) heading.scrollIntoView();
+    else scrollTo(0, 0);
+  };
+  addEventListener("hashchange", show);
+  show();
+</script>
