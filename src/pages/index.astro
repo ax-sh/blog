@@ -1,23 +1,52 @@
 ---
-import BaseHead from "../components/BaseHead.astro";
-import Footer from "../components/Footer.astro";
-import Header from "../components/Header.astro";
-import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
-import { HeroSection } from "../components/HeroSection.tsx";
-import HashBlog from "../components/HashBlog.astro";
+import { getCollection, render } from "astro:content";
+
+const posts = await Promise.all(
+  (await getCollection("blog")).map(async (post) => ({
+    ...post,
+    ...(await render(post)),
+  })),
+);
 ---
 
-<!doctype html>
 <html lang="en">
   <head>
-    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+    <meta charset="utf-8" />
+    <title>Blog</title>
   </head>
   <body>
-    <Header />
-    <main>
-      <HeroSection />
-      <HashBlog />
-    </main>
-    <Footer />
+    <nav id="post-list">
+      {posts.map(({ id, data }) => (
+        <p>
+          <a href={`#/blog/${id}/`}>{data.title}</a>
+        </p>
+      ))}
+    </nav>
+    {posts.map(({ id, data, Content }) => (
+      <article data-route={`#/blog/${id}/`} hidden>
+        <a href="#/">← All posts</a>
+        <h1>{data.title}</h1>
+        <Content />
+      </article>
+    ))}
   </body>
 </html>
+
+<script>
+  const show = () => {
+    const hash = decodeURIComponent(location.hash);
+    const heading = document.getElementById(hash.slice(1)); // jump link inside a post
+    const posts = [
+      ...document.querySelectorAll<HTMLElement>("article[data-route]"),
+    ];
+    const open = posts.find(
+      (post) => post.dataset.route === hash || post.contains(heading),
+    );
+    posts.forEach((post) => (post.hidden = post !== open));
+    document.getElementById("post-list")!.hidden = !!open;
+    if (heading) heading.scrollIntoView();
+    else scrollTo(0, 0);
+  };
+  addEventListener("hashchange", show);
+  show();
+</script>

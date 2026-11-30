@@ -10,7 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "fmt": "bun fmt"
+    "fmt": "prettier --write . && bun fmt"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
