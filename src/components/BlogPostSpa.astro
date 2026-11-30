@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 
 const posts = await Promise.all(
-  (await getCollection('blog')).map(async post => ({
+  (await getCollection('blog')).map(async (post) => ({
     ...post,
     ...(await render(post)),
   })),

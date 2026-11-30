@@ -92,8 +92,9 @@ import HeaderLink from './HeaderLink.astro';
 <script>
   function show() {
     const hash = decodeURIComponent(location.hash);
-    const heading = document.getElementById(hash.slice(1)); // jump to link inside a post
-  
+    console.info(hash,"hashed");
+    // const heading = document.getElementById(hash.slice(1)); // jump to link inside a post
+
     // const posts = [
     //   ...document.querySelectorAll<HTMLElement>("article[data-route]"),
     // ];

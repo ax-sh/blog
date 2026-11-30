@@ -17,11 +17,7 @@ export default defineConfig({
   base: '/blog',
 
   // base: '/YOUR_REPO', // omit if the repo is YOUR_USERNAME.github.io or you use a custom domain
-  integrations: [
-mdx(),
-sitemap(),
-react(),
-],
+  integrations: [mdx(), sitemap(), react()],
 
   // vite(config){
   //   return {}

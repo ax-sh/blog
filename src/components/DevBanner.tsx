@@ -2,7 +2,7 @@ export function DevBanner() {
   return (
     <div className="bg-green-500 text-center py-1.5 ">
       <a
-        className={'before:m-3 before:text-black before:content-[\'ITS_DEV\']'}
+        className={"before:m-3 before:text-black before:content-['ITS_DEV']"}
         target="_blank"
         href="https://ax-sh.github.io/blog/"
       >
