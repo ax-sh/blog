@@ -16,7 +16,7 @@ export function HeroSection(props: HeroSectionProps) {
         {/*minimally-styled starting point for anyone looking to build a personal*/}
         {/*website, blog, or portfolio with Astro.*/}
       </p>
-      <p>Here are a few ideas on how to get started:</p>
+      <p>Coming Soon:</p>
       {/*<ul>*/}
       {/*  <li>*/}
       {/*    Check out the included blog posts in <code>src/content/blog/</code>*/}
