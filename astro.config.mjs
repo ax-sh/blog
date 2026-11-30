@@ -23,6 +23,16 @@ export default defineConfig({
   // }
   fonts: [
     {
+      provider: fontProviders.google(),
+      name: "Inter",
+      cssVariable: "--font-inter",
+    },
+    {
+      provider: fontProviders.google(),
+      name: "Lato",
+      cssVariable: "--font-lato",
+    },
+    {
       provider: fontProviders.local(),
       name: "Atkinson",
       cssVariable: "--font-atkinson",
@@ -47,6 +57,6 @@ export default defineConfig({
   ],
 
   vite: {
-    plugins: [tailwindcss()]
-  }
+    plugins: [tailwindcss()],
+  },
 });
