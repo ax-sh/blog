@@ -1,0 +1,22 @@
+---
+import Header from "./Header.astro";
+import Logo from "./Logo.astro";
+import Footer from "./Footer.astro";
+
+const { title } = Astro.props;
+---
+
+<div id="content-wrapper">
+  <Header />
+  <!--  children with the `slot="after-header"` attribute will go here -->
+  <slot name="after-header" />
+  <Logo />
+  <main>
+    <h1>{title}</h1>
+    <!--  children without a `slot`, or with `slot="default"` attribute will go here -->
+    <slot />
+  </main>
+  <Footer />
+  <!--  children with the `slot="after-footer"` attribute will go here -->
+  <slot name="after-footer" />
+</div>
