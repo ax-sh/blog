@@ -1,12 +1,12 @@
 ---
 title: 'test JP post'
-description: 'Lorem ipsum dolor sit amet'
-pubDate: 'Jul 22 2022'
+description: ''
+pubDate: 'Nov 22 2026'
 heroImage: '../../assets/blog-placeholder-2.jpg'
 ---
 
-<ruby>
-  今日
+<ruby class="flex flex-col">
+  <span>今日</span>
   <rt>きょう</rt>
   <rt>today</rt>
 </ruby>

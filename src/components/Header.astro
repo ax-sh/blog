@@ -98,11 +98,20 @@ import HeaderLink from './HeaderLink.astro';
 
   const show = async () => {
     const request = ++latest;
-    const path = (location.hash.startsWith('#/') && location.hash.slice(2)) || 'blog/';
-    const url = new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/') + path, location.origin);
+    const path =
+      (location.hash.startsWith('#/') && location.hash.slice(2)) || 'blog/';
+    const url = new URL(
+      import.meta.env.BASE_URL.replace(/\/?$/, '/') + path,
+      location.origin,
+    );
     // a crafted link like #//evil.com must never load another site's HTML
-    const response = url.origin === location.origin ? await fetch(url).catch(() => null) : null;
-    const html = response?.ok ? await response.text() : '<h1>Page not found</h1>';
+    const response =
+      url.origin === location.origin
+        ? await fetch(url).catch(() => null)
+        : null;
+    const html = response?.ok
+      ? await response.text()
+      : '<h1>Page not found</h1>';
     if (request !== latest) return; // a newer click won
     view.innerHTML = html;
     scrollTo(0, 0);
@@ -110,7 +119,9 @@ import HeaderLink from './HeaderLink.astro';
 
   // jump links inside a post scroll without replacing the route in the address bar
   view.addEventListener('click', (event) => {
-    const link = (event.target as Element).closest('a[href^="#"]:not([href^="#/"])');
+    const link = (event.target as Element).closest(
+      'a[href^="#"]:not([href^="#/"])',
+    );
     if (!link) return;
     event.preventDefault();
     const id = decodeURIComponent(link.getAttribute('href')!.slice(1));
