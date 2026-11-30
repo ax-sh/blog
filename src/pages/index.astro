@@ -4,6 +4,12 @@ import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
 import { HeroSection } from "../components/HeroSection.tsx";
 import HashBlog from "../components/HashBlog.astro";
 import Wrapper from "../components/Wrapper.astro";
+//   console.log("Running in production mode", import.meta.env.MODE === "development");
+// if (import.meta.env.MODE === "production") {
+// } else if (import.meta.env.MODE === "staging") {
+//   console.log("Running in staging mode");
+// }
+const isDev = import.meta.env.MODE === "development";
 ---
 
 <!doctype html>
@@ -14,6 +20,15 @@ import Wrapper from "../components/Wrapper.astro";
     <title>Blog</title>
   </head>
   <body>
+    {isDev && (
+      <div class:list={"bg-green-500"}>
+        ITS DEV{" "}
+        <a target="_blank" href="https://ax-sh.github.io/blog/">
+          {" "}
+          https://ax-sh.github.io/blog/
+        </a>
+      </div>
+    )}
     <Wrapper title="AX-SH's Page">
       <HeroSection />
       <HashBlog />

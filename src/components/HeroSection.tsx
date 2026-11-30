@@ -6,6 +6,7 @@ export interface HeroSectionProps {}
 // <!--	<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like-->
 // <!--	Tailwind, React, or Vue to your project.-->
 // <!--</p>-->
+
 export function HeroSection(props: HeroSectionProps) {
   return (
     <section>
@@ -17,6 +18,7 @@ export function HeroSection(props: HeroSectionProps) {
         {/*website, blog, or portfolio with Astro.*/}
       </p>
       <p>Coming Soon:</p>
+      <p>{import.meta.env.DEV ?? "foo"}</p>
       {/*<ul>*/}
       {/*  <li>*/}
       {/*    Check out the included blog posts in <code>src/content/blog/</code>*/}
