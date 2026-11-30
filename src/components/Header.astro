@@ -10,9 +10,11 @@ import HeaderLink from "./HeaderLink.astro";
     </h2>
     <div class="internal-links">
       <!--<HeaderLink href="/">Home</HeaderLink>-->
+
       <HeaderLink href="/#blog">Blog</HeaderLink>
       <!--<HeaderLink href="/#blog">Blog</HeaderLink>-->
-      <!--<HeaderLink href="/#about">About</HeaderLink>-->
+      <!--<HeaderLink href="#/about">About</HeaderLink>-->
+      <!--<HeaderLink href="#/blog/about">About</HeaderLink>-->
     </div>
     <div class="social-links">
       <!--<a href="https://m.webtoo.ls/@astro" target="_blank">-->
@@ -86,3 +88,26 @@ import HeaderLink from "./HeaderLink.astro";
     }
   }
 </style>
+
+<script>
+  const show = () => {
+    const hash = decodeURIComponent(location.hash);
+    const heading = document.getElementById(hash.slice(1)); // jump to link inside a post
+    // // if(!heading) {
+    // //   console.log("blogpost not found")
+    // //   return;
+    // // }
+    // const posts = [
+    //   ...document.querySelectorAll<HTMLElement>("article[data-route]"),
+    // ];
+    // const open = posts.find(
+    //     (post) => post.dataset.route === hash || post.contains(heading),
+    // );
+    // posts.forEach((post) => (post.hidden = post !== open));
+    // document.getElementById("post-list")!.hidden = !!open;
+    // if (heading) heading.scrollIntoView();
+    // else scrollTo(0, 0);
+  };
+  addEventListener("hashchange", show);
+  show();
+</script>

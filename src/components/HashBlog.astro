@@ -112,6 +112,10 @@ import FormattedDate from "./FormattedDate.astro";
   const show = () => {
     const hash = decodeURIComponent(location.hash);
     const heading = document.getElementById(hash.slice(1)); // jump to link inside a post
+    // if(!heading) {
+    //   console.log("blogpost not found")
+    //   return;
+    // }
     const posts = [
       ...document.querySelectorAll<HTMLElement>("article[data-route]"),
     ];
