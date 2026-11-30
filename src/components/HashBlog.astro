@@ -11,7 +11,9 @@ const posts = await Promise.all(
 
 {posts.map(({ id, data, Content }) => (
   <article id={id}>
-    <h1>{data.title}</h1>
+    <a href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/blog/${id}/`}>
+      <h1>{data.title}</h1>
+    </a>
     <!--<Content />-->
   </article>
 ))}
