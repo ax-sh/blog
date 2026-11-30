@@ -1,14 +1,14 @@
 ---
-import { getCollection, render } from "astro:content";
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import FormattedDate from './FormattedDate.astro';
+
 const posts = await Promise.all(
-  (await getCollection("blog")).map(async (post) => ({
+  (await getCollection('blog')).map(async post => ({
     ...post,
     ...(await render(post)),
   })),
 );
-import BlogPostSpa from "../components/BlogPostSpa.astro";
-import { Image } from "astro:assets";
-import FormattedDate from "./FormattedDate.astro";
 ---
 
 <style>
@@ -109,24 +109,25 @@ import FormattedDate from "./FormattedDate.astro";
 <!--<BlogPostSpa />-->
 
 <script>
-  const show = () => {
+  function show() {
     const hash = decodeURIComponent(location.hash);
     const heading = document.getElementById(hash.slice(1)); // jump to link inside a post
-    // if(!heading) {
-    //   console.log("blogpost not found")
-    //   return;
-    // }
+
     const posts = [
-      ...document.querySelectorAll<HTMLElement>("article[data-route]"),
+      ...document.querySelectorAll<HTMLElement>('article[data-route]'),
     ];
     const open = posts.find(
-      (post) => post.dataset.route === hash || post.contains(heading),
+      post => post.dataset.route === hash || post.contains(heading),
     );
-    posts.forEach((post) => (post.hidden = post !== open));
-    document.getElementById("post-list")!.hidden = !!open;
-    if (heading) heading.scrollIntoView();
-    else scrollTo(0, 0);
-  };
-  addEventListener("hashchange", show);
+    posts.forEach(post => (post.hidden = post !== open));
+    document.getElementById('post-list')!.hidden = !!open;
+    if (heading) {
+      heading.scrollIntoView();
+    }
+ else {
+      scrollTo(0, 0);
+    }
+  }
+  addEventListener('hashchange', show);
   show();
 </script>

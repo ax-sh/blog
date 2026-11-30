@@ -1,6 +1,6 @@
 ---
-title: "test post"
-description: "Lorem ipsum dolor sit amet"
-pubDate: "Jul 22 2022"
-heroImage: "../../assets/blog-placeholder-2.jpg"
+title: 'test post'
+description: 'Lorem ipsum dolor sit amet'
+pubDate: 'Jul 22 2022'
+heroImage: '../../assets/blog-placeholder-2.jpg'
 ---
