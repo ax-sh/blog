@@ -15,6 +15,8 @@ import HeaderLink from './HeaderLink.astro';
       <!--<HeaderLink href="/#blog">Blog</HeaderLink>-->
       <!--<HeaderLink href="#/about">About</HeaderLink>-->
       <!--<HeaderLink href="#/blog/about">About</HeaderLink>-->
+      <HeaderLink href="#/about/">About</HeaderLink>
+      <!--<HeaderLink href="#/blog/about">About</HeaderLink>-->
     </div>
     <div class="social-links">
       <!--<a href="https://m.webtoo.ls/@astro" target="_blank">-->
@@ -90,22 +92,30 @@ import HeaderLink from './HeaderLink.astro';
 </style>
 
 <script>
-  function show() {
-    const hash = decodeURIComponent(location.hash);
-    console.info(hash,"hashed");
-    // const heading = document.getElementById(hash.slice(1)); // jump to link inside a post
+  const view = document.getElementById('view')!;
+  let latest = 0;
 
-    // const posts = [
-    //   ...document.querySelectorAll<HTMLElement>("article[data-route]"),
-    // ];
-    // const open = posts.find(
-    //     (post) => post.dataset.route === hash || post.contains(heading),
-    // );
-    // posts.forEach((post) => (post.hidden = post !== open));
-    // document.getElementById("post-list")!.hidden = !!open;
-    // if (heading) heading.scrollIntoView();
-    // else scrollTo(0, 0);
-  }
+  const show = async () => {
+    const request = ++latest;
+    const path = (location.hash.startsWith('#/') && location.hash.slice(2)) || 'blog/';
+    const url = new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/') + path, location.origin);
+    // a crafted link like #//evil.com must never load another site's HTML
+    const response = url.origin === location.origin ? await fetch(url).catch(() => null) : null;
+    const html = response?.ok ? await response.text() : '<h1>Page not found</h1>';
+    if (request !== latest) return; // a newer click won
+    view.innerHTML = html;
+    scrollTo(0, 0);
+  };
+
+  // jump links inside a post scroll without replacing the route in the address bar
+  view.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest('a[href^="#"]:not([href^="#/"])');
+    if (!link) return;
+    event.preventDefault();
+    const id = decodeURIComponent(link.getAttribute('href')!.slice(1));
+    document.getElementById(id)?.scrollIntoView();
+  });
+
   addEventListener('hashchange', show);
   show();
 </script>

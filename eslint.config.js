@@ -3,7 +3,7 @@ import prettierConflicts from 'eslint-config-prettier';
 
 export default antfu(
   {
-      lessOpinionated: true,
+    lessOpinionated: true,
     astro: true,
     react: true,
     typescript: true,
