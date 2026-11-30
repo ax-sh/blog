@@ -4,11 +4,25 @@ import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
 import { HeroSection } from "../components/HeroSection.tsx";
 import HashBlog from "../components/HashBlog.astro";
 import Wrapper from "../components/Wrapper.astro";
-//   console.log("Running in production mode", import.meta.env.MODE === "development");
-// if (import.meta.env.MODE === "production") {
-// } else if (import.meta.env.MODE === "staging") {
-//   console.log("Running in staging mode");
-// }
+import { DevBanner } from "../components/DevBanner.tsx";
+
+function logInfo() {
+  switch (import.meta.env.MODE) {
+    case "development": {
+      return console.log("Running in dev mode");
+    }
+    case "production": {
+      return console.log("Running in production", import.meta.env);
+    }
+    case "staging": {
+      return console.log("Running in staging mode");
+    }
+    default: {
+      return console.log("Running in unknown mode", import.meta.env);
+    }
+  }
+}
+logInfo();
 const isDev = import.meta.env.MODE === "development";
 ---
 
@@ -20,15 +34,7 @@ const isDev = import.meta.env.MODE === "development";
     <title>Blog</title>
   </head>
   <body>
-    {isDev && (
-      <div class:list={"bg-green-500"}>
-        ITS DEV{" "}
-        <a target="_blank" href="https://ax-sh.github.io/blog/">
-          {" "}
-          https://ax-sh.github.io/blog/
-        </a>
-      </div>
-    )}
+    {isDev && <DevBanner />}
     <Wrapper title="AX-SH's Page">
       <HeroSection />
       <HashBlog />
